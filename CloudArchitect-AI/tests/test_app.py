@@ -12,6 +12,15 @@ from engine import analyze, evaluate_scenarios, generate, Requirements, validate
 client=TestClient(app)
 base=dict(name="Shopping app",description="An e-commerce app with SQL and images",requests_per_day=5000,budget_inr=5000)
 class Tests(unittest.TestCase):
+    def test_github_pages_cors(self):
+        origin="https://sameersami07.github.io"
+        response=client.options("/api/health",headers={
+            "Origin":origin,
+            "Access-Control-Request-Method":"POST",
+            "Access-Control-Request-Headers":"content-type",
+        })
+        self.assertEqual(response.status_code,200)
+        self.assertEqual(response.headers.get("access-control-allow-origin"),origin)
     def test_demo_deterministic(self):
         a=generate(Requirements(**base)); b=generate(Requirements(**base))
         self.assertEqual(a,b)
