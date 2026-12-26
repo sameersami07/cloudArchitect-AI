@@ -1,10 +1,10 @@
 import React,{useEffect,useState} from 'react'
 import {AlertTriangle,CheckCircle2,FlaskConical,RefreshCw,Save,ShieldCheck,SlidersHorizontal} from 'lucide-react'
 import {Bar,BarChart,CartesianGrid,ResponsiveContainer,Tooltip,XAxis,YAxis} from 'recharts'
+import {api} from './api'
 
 const defaults={requests_per_day:5000,budget_inr:5000,latency_ms:300,concurrency:10,peak_factor:5,database:'auto',database_gib:5,storage_gib:10,egress_gib:10,min_capacity_headroom_pct:0,optimization_goal:'lowest_cost',use_ai:false}
 const money=n=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2}).format(n)
-async function api(path,options){const response=await fetch('/api'+path,options);if(!response.ok){let detail;try{detail=(await response.json()).detail}catch{};throw Error(typeof detail==='string'?detail:'The request failed. Check that the local API is running.')}return response.json()}
 function Field({label,children}){return <label className="field"><span>{label}</span>{children}</label>}
 function post(body){return {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}}
 

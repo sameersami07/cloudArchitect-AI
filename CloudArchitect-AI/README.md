@@ -78,6 +78,11 @@ Swagger API docs: http://127.0.0.1:8000/docs
 - GET /api/projects/{id}/report — PDF report
 - POST /api/projects/{id}/validate — run Terraform provider validation and Checkov when both CLIs are installed
 
+### Deploying the frontend and backend separately
+The frontend sends API requests to `/api` on the same origin by default, which works with the local Vite proxy. For separate deployments, set `VITE_API_BASE_URL` in the frontend host's environment to the FastAPI service origin, for example `https://your-backend.example` (do not append `/api`). Vite embeds this value at build time, so redeploy the frontend after changing it. The frontend reads only this URL; never put `GEMINI_API_KEY` in a `VITE_` variable.
+
+Set `GEMINI_API_KEY` and `GEMINI_FREE_TIER_CONFIRMED=true` in the backend host's environment to enable Gemini. Check `https://your-backend.example/api/health`: `status` should be `ok`, and `gemini_enabled` should be `true`. If the browser still cannot connect, check that the backend allows the exact frontend origin in `backend/main.py`. The deployed frontend origin `https://cloud-architect-ai-5ra4-4n9kue629.vercel.app` is already allowed by default.
+
 ### Advanced tools
 Gemini can recommend a bounded architecture pattern and database from the application description. Its response is schema-checked and retried up to two times when the design is invalid; the deterministic planner still controls costs, supported resources and constraints. The built-in optimizer supports a minimum capacity-headroom constraint and a lowest-cost or balanced objective. The simulator is temporary and deterministic. The evaluation dashboard varies traffic, latency, peak load and budget across exactly 100 scenarios.
 
