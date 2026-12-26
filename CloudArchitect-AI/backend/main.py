@@ -11,8 +11,24 @@ from xml.sax.saxutils import escape
 from engine import Requirements, evaluate_scenarios, generate, PRICE
 
 app=FastAPI(title="CloudArchitect AI",version="1.0")
-app.add_middleware(CORSMiddleware,allow_origins=["http://localhost:5173","http://127.0.0.1:5173"],allow_methods=["GET","POST","DELETE"],allow_headers=["Content-Type"])
-DB=Path(os.getenv("CLOUDARCH_DB",str(Path(__file__).parent/"projects.sqlite3")))
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        "https://cloud-architect-ai-5ra4.vercel.app",
+    ],
+    allow_methods=["GET","POST","DELETE"],
+    allow_headers=["Content-Type"],
+)
+DB = Path(
+    os.getenv(
+        "CLOUDARCH_DB",
+        "/tmp/projects.sqlite3"
+        if os.getenv("VERCEL")
+        else str(Path(__file__).parent / "projects.sqlite3"),
+    )
+)
 def connect():
     conn=sqlite3.connect(DB); conn.execute("CREATE TABLE IF NOT EXISTS projects(id TEXT PRIMARY KEY, created TEXT NOT NULL, data TEXT NOT NULL)"); return conn
 def cli_command(name):

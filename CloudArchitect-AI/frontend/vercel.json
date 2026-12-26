@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://cloud-architect-ai-mu.vercel.app/api/:path*"
+    }
+  ]
+}
