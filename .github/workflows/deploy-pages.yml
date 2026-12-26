@@ -32,6 +32,8 @@ jobs:
           cache: npm
           cache-dependency-path: CloudArchitect-AI/frontend/package-lock.json
       - uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - run: npm ci
         working-directory: CloudArchitect-AI/frontend
       - run: npm run build
